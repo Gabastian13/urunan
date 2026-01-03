@@ -1,0 +1,97 @@
+{
+  "info": {
+    "name": "CommunityContribution API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"adminpass\"\n}"
+        },
+        "url": {"raw": "http://localhost/api/auth/login", "host": ["http://localhost"], "path": ["api","auth","login"]}
+      }
+    },
+    {
+      "name": "Get Payments (auth)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {"key": "Authorization", "value": "Bearer {{token}}"}
+        ],
+        "url": {"raw": "http://localhost/api/payments", "host": ["http://localhost"], "path": ["api","payments"]}
+      }
+    }
+  ]
+}
+# Community Monthly Contribution Management (Urunan Lingkungan)
+
+This workspace contains starter files for a Yii2 Advanced Template application that manages community monthly contributions ("urunan lingkungan").
+
+What is included:
+- Migrations for `user` and `payment` tables
+- Seed migration with demo users
+- `common` models: `User` and `Payment`
+- `api` controllers: `AuthController`, `PaymentController`, `ReportController`
+- `api` JWT auth component
+- `api` config fragment (CORS + JSON parser)
+- Example Postman collection (minimal)
+
+Important: This repository does NOT contain a full Yii2 Advanced application skeleton. To create the full app on your machine, run:
+
+```cmd
+composer create-project yiisoft/yii2-app-advanced C:\Users\yufan\PhpstormProjects\urunan\yii2-advanced
+cd C:\Users\yufan\PhpstormProjects\urunan\yii2-advanced
+php init --env=Development --overwrite=All
+```
+
+After you have the Yii2 Advanced skeleton, copy the `console/migrations`, `common/models`, and `api` folders from this workspace into the corresponding locations inside the generated Yii2 app, then update configuration as described below.
+
+Setup steps (summary):
+1. Create Yii2 Advanced project as shown above.
+2. Copy files from this workspace into the Yii2 project (or merge manually).
+3. Configure DB in `common/config/main-local.php`:
+
+```php
+return [
+    'components' => [
+        'db' => [
+            'class' => yii\db\Connection::class,
+            'dsn' => 'mysql:host=127.0.0.1;dbname=community',
+            'username' => 'dbuser',
+            'password' => 'dbpass',
+            'charset' => 'utf8mb4',
+        ],
+    ],
+    'params' => [
+        'jwtSecret' => 'replace_with_a_strong_random_secret',
+    ],
+];
+```
+
+4. Run migrations in the Yii2 project root (console):
+
+```cmd
+php yii migrate --migrationPath=@app/console/migrations
+php yii migrate --migrationPath=@app/console/migrations --interactive=0
+```
+
+5. Access API endpoints (example):
+- `POST /api/auth/login` (body: email, password)
+- `GET /api/payments` (requires Bearer token)
+
+Notes & Next steps:
+- You can add file upload handling for `proof_file` in `PaymentController`.
+- Add RBAC or AccessControl rules to protect admin-only actions.
+- Add frontend and backend UI (Bootstrap / Tailwind) in `frontend` and `backend` apps.
+- Replace JWT secret with a secure random value and keep it out of version control.
+
+If you want, I can now:
+- Attempt to scaffold a full Yii2 Advanced project here (requires Composer and network).
+- Or, integrate these files into an existing Yii2 project if you provide its path.
+
+Tell me which you prefer.
